@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAYU 360 × Mindweavier — Pre-Consultation & Wellness Platform</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'glass': '0 10px 40px -10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)',
+            'glass-lg': '0 20px 50px -12px rgba(15, 23, 42, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom Range Slider */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0d9488;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0d9488;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col">
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 via-emerald-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            <path d="M12 5 9.04 11l3.96 2-2.5 5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+            AAYU 360 <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-indigo-600">× Mindweavier</span>
+          </h1>
+          <p class="text-[11px] font-medium text-slate-500 hidden sm:block mt-0.5">Unified Pre-Consultation & Mental Wellness Intelligence</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Quick Role Switcher & Logout -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80">
+          <button id="nav-patient-btn" onclick="quickSwitch('patient')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-teal-700">
+            <i data-lucide="user-round" class="w-3.5 h-3.5"></i> Patient Portal
+          </button>
+          <button id="nav-doctor-btn" onclick="quickSwitch('doctor')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-indigo-700">
+            <i data-lucide="stethoscope" class="w-3.5 h-3.5"></i> Doctor Portal
+          </button>
+        </div>
+
+        <button id="header-logout-btn" onclick="logout()" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-rose-600 transition-all items-center gap-1.5 shadow-sm">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Switch Account</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ======== 1. LANDING / LOGIN VIEW ======== -->
+    <section id="view-login" class="fade-in">
+      <!-- Hero Title -->
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200/70 mb-3">
+          <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+          ABDM Ready • Regional Language Clinical Intake
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Smart Care Starts <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-indigo-600">Before You Step In</span>
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-3">
+          Patients share pre-visit symptoms & Mindweavier wellness check-ins in their regional language, routed strictly to their chosen hospital doctor.
+        </p>
+      </div>
+
+      <!-- Dual Login Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+
+        <!-- PATIENT LOGIN CARD -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-glass border-t-4 border-t-teal-500 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-md">
+                  <i data-lucide="user-round-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">Patient Portal</h3>
+                  <p class="text-xs text-slate-500 font-medium">Sign in via Aadhaar Card & ABHA ID</p>
+                </div>
+              </div>
+              <button type="button" onclick="demoFillPatient()" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold transition-all flex items-center gap-1.5 shrink-0">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Demo Fill
+              </button>
+            </div>
+
+            <form id="patient-login-form" onsubmit="handlePatientLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Patient Full Name</label>
+                <input id="p-name" type="text" placeholder="e.g., Rohan Mehta" required
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 outline-none text-sm font-medium transition-all" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Aadhaar Number</label>
+                <div class="relative">
+                  <input id="p-aadhaar" type="password" placeholder="XXXX-XXXX-XXXX" required maxlength="14"
+                    class="w-full px-4 py-3 pr-11 rounded-xl bg-white border border-slate-200 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 outline-none text-sm font-medium tracking-wider transition-all" />
+                  <button type="button" onclick="toggleAadhaarVisibility()" title="Show/Hide Aadhaar"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-600 p-1">
+                    <i id="aadhaar-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">ABHA ID (Ayushman Bharat Health Account)</label>
+                <input id="p-abha" type="text" placeholder="XX-XXXX-XXXX-XXXX" required maxlength="17"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 outline-none text-sm font-medium tracking-wider transition-all" />
+              </div>
+
+              <button type="submit"
+                class="w-full mt-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold text-sm shadow-lg shadow-teal-600/20 transition-all flex items-center justify-center gap-2">
+                Enter Patient Dashboard
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-5 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-500"></i>
+            Aadhaar is masked in all doctor views for privacy compliance.
+          </p>
+        </div>
+
+        <!-- DOCTOR LOGIN CARD -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-glass border-t-4 border-t-indigo-600 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md">
+                <i data-lucide="stethoscope" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-slate-900">Doctor Portal</h3>
+                <p class="text-xs text-slate-500 font-medium">Sign in via Hospital-Issued Doctor ID</p>
+              </div>
+            </div>
+
+            <form id="doctor-login-form" onsubmit="handleDoctorLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Hospital-Issued Doctor ID</label>
+                <input id="d-id" type="text" placeholder="e.g., DOC-101" required
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none text-sm font-bold uppercase tracking-wider transition-all" />
+              </div>
+
+              <!-- Clickable Demo Chips -->
+              <div>
+                <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">Quick Demo Doctor IDs</p>
+                <div class="space-y-2" id="doctor-demo-chips">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+
+              <p id="doctor-login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+              <button type="submit"
+                class="w-full mt-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 transition-all flex items-center justify-center gap-2">
+                Open Doctor Dashboard
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-5 flex items-center gap-1.5">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-indigo-500"></i>
+            Strict role isolation: doctors see only patients assigned to their ID.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======== 2. PATIENT DASHBOARD ======== -->
+    <section id="view-patient" class="hidden fade-in space-y-6">
+      <!-- Patient Summary Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-6 sm:p-8 text-white shadow-glass-lg relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 backdrop-blur border border-white/30 flex items-center justify-center text-2xl font-extrabold">
+              <span id="pb-initials">RM</span>
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/20 text-white mb-1">
+                <i data-lucide="check-circle-2" class="w-3 h-3"></i> ABHA Verified Patient
+              </span>
+              <h2 id="pb-name" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Rohan Mehta</h2>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-teal-50 mt-1">
+                <span>ABHA: <strong id="pb-abha" class="text-white">91-4821-7734-1092</strong></span>
+                <span>Aadhaar: <strong id="pb-aadhaar" class="text-white">XXXX-XXXX-4821</strong></span>
+                <span>Last Visit: <strong class="text-white">12 Nov 2026</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-3.5 py-2 rounded-2xl bg-white/15 border border-white/25 text-xs font-semibold flex items-center gap-2">
+              <i data-lucide="activity" class="w-4 h-4 text-emerald-200"></i>
+              Pre-Visit Mode Active
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Select Your Doctor Panel -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-glass">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-5 h-5 text-teal-600"></i>
+              Select Your Doctor (ID & Name)
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Your medical update & Mindweavier check-in will be sent <strong>only</strong> to the doctor you select below.</p>
+          </div>
+          <span class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full self-start sm:self-auto" id="selected-doctor-badge">
+            Selected: DOC-101
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="doctor-selector-grid">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Medical History & Allergies Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Allergies Card -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-glass border-l-4 border-l-rose-500">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-500"></i>
+              Known Allergies
+            </h3>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">High Priority</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5" id="patient-allergies-list">
+            <!-- Populated via JS -->
+          </div>
+          <p class="text-xs text-slate-500 mt-4">Automatically flagged in red on your selected doctor's clinical dashboard.</p>
+        </div>
+
+        <!-- Medical History Card -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-glass border-l-4 border-l-sky-500">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="w-5 h-5 text-sky-600"></i>
+              Medical History & Current Meds
+            </h3>
+            <span class="text-[11px] font-semibold text-slate-500">Synced via ABHA</span>
+          </div>
+          <div class="space-y-3 text-sm" id="patient-history-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Regional Language Questionnaire & Mindweavier Check-in -->
+      <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-glass">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/80">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full mb-1.5">
+              <i data-lucide="languages" class="w-3.5 h-3.5"></i> Regional Language Intake
+            </span>
+            <h3 id="q-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Pre-Consultation Health & Mindweavier Check-in
+            </h3>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/80" id="lang-switcher">
+            <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">English</button>
+            <button type="button" onclick="setLanguage('hi')" data-lang="hi" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">हिन्दी</button>
+            <button type="button" onclick="setLanguage('bn')" data-lang="bn" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">বাংলা</button>
+            <button type="button" onclick="setLanguage('mr')" data-lang="mr" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">मराठी</button>
+            <button type="button" onclick="setLanguage('ta')" data-lang="ta" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all">தமிழ்</button>
+          </div>
+        </div>
+
+        <form id="patient-intake-form" onsubmit="handleIntakeSubmit(event)" class="space-y-6">
+          <!-- Question 1: Issues since last visit -->
+          <div>
+            <label id="lbl-q1" class="block text-sm sm:text-base font-bold text-slate-800 mb-2"></label>
+            <!-- Quick symptom chips -->
+            <div class="flex flex-wrap gap-2 mb-3" id="quick-symptom-chips"></div>
+            <textarea id="in-issues" rows="3" required
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 outline-none text-sm transition-all resize-none"></textarea>
+          </div>
+
+          <!-- Question 2 & 3 Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Severity Slider -->
+            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-3">
+                <label id="lbl-q2" class="text-sm font-bold text-slate-800"></label>
+                <span id="severity-badge" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">5 / 10</span>
+              </div>
+              <input id="in-severity" type="range" min="1" max="10" value="5" oninput="updateSeverityBadge(this.value)"
+                class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+              <div class="flex justify-between text-[11px] font-semibold text-slate-400 mt-2">
+                <span>1 (Mild)</span>
+                <span>5 (Moderate)</span>
+                <span>10 (Severe)</span>
+              </div>
+            </div>
+
+            <!-- Medication Adherence -->
+            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+              <label id="lbl-q3" class="block text-sm font-bold text-slate-800 mb-3"></label>
+              <div class="grid grid-cols-3 gap-2" id="med-adherence-group">
+                <button type="button" onclick="selectMed('Yes')" data-val="Yes" class="med-btn py-2.5 px-2 rounded-xl border text-xs font-bold transition-all"></button>
+                <button type="button" onclick="selectMed('Sometimes')" data-val="Sometimes" class="med-btn py-2.5 px-2 rounded-xl border text-xs font-bold transition-all"></button>
+                <button type="button" onclick="selectMed('No')" data-val="No" class="med-btn py-2.5 px-2 rounded-xl border text-xs font-bold transition-all"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 4: Mindweavier Check-in -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-indigo-50/70 via-white to-teal-50/70 border border-indigo-100">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
+                <i data-lucide="brain" class="w-4 h-4"></i>
+              </span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Mindweavier Mental Wellness Check-in</span>
+            </div>
+            <label id="lbl-q4" class="block text-sm sm:text-base font-bold text-slate-800 mb-3"></label>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3" id="mood-selector-group">
+              <button type="button" onclick="selectMood('Calm')" data-mood="Calm" class="mood-btn p-3 rounded-xl border bg-white text-xs font-bold flex flex-col items-center gap-1 transition-all"></button>
+              <button type="button" onclick="selectMood('Mild Stress')" data-mood="Mild Stress" class="mood-btn p-3 rounded-xl border bg-white text-xs font-bold flex flex-col items-center gap-1 transition-all"></button>
+              <button type="button" onclick="selectMood('Anxious')" data-mood="Anxious" class="mood-btn p-3 rounded-xl border bg-white text-xs font-bold flex flex-col items-center gap-1 transition-all"></button>
+              <button type="button" onclick="selectMood('Overwhelmed')" data-mood="Overwhelmed" class="mood-btn p-3 rounded-xl border bg-white text-xs font-bold flex flex-col items-center gap-1 transition-all"></button>
+            </div>
+            <input id="in-mood-note" type="text"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-indigo-100 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 outline-none text-sm transition-all" />
+          </div>
+
+          <!-- Submit Button -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <p class="text-xs text-slate-500 flex items-center gap-1.5">
+              <i data-lucide="send" class="w-4 h-4 text-teal-600"></i>
+              Routing securely to <strong id="submit-doctor-preview" class="text-slate-800">Dr. Ananya Sharma (DOC-101)</strong>
+            </p>
+            <button type="submit"
+              class="py-3.5 px-7 rounded-2xl bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-teal-600/20 transition-all flex items-center justify-center gap-2">
+              <span id="lbl-submit-btn">Submit to Selected Doctor</span>
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- My Submitted Updates History -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-glass">
+        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5 text-teal-600"></i>
+          My Submitted Updates
+        </h3>
+        <div id="patient-submissions-list" class="space-y-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== 3. DOCTOR DASHBOARD ======== -->
+    <section id="view-doctor" class="hidden fade-in space-y-6">
+      <!-- Doctor Header Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-700 to-blue-700 p-6 sm:p-8 text-white shadow-glass-lg relative overflow-hidden">
+        <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center text-white">
+              <i data-lucide="stethoscope" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span id="db-id-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white tracking-wider">DOC-101</span>
+                <span id="db-dept" class="text-xs font-medium text-indigo-100">General Medicine</span>
+              </div>
+              <h2 id="db-name" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Dr. Ananya Sharma</h2>
+              <p class="text-xs text-indigo-100 mt-1">Showing <strong>strictly</strong> patient entries assigned to your Hospital Doctor ID.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="px-4 py-3 rounded-2xl bg-white/15 border border-white/20 text-center min-w-[100px]">
+              <p id="db-count" class="text-2xl font-extrabold leading-none">1</p>
+              <p class="text-[11px] text-indigo-100 font-medium mt-1">Assigned Patients</p>
+            </div>
+            <div class="px-4 py-3 rounded-2xl bg-white/15 border border-white/20 text-center min-w-[100px]">
+              <p id="db-reviewed-count" class="text-2xl font-extrabold leading-none">0</p>
+              <p class="text-[11px] text-indigo-100 font-medium mt-1">Reviewed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor Switcher Strip (for quick demo testing) -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="inbox" class="w-5 h-5 text-indigo-600"></i>
+          Pre-Consultation Patient Queue
+        </h3>
+        <div class="flex flex-wrap items-center gap-1.5" id="doc-quick-switch-strip">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Assigned Patients Container -->
+      <div id="doctor-patients-container" class="space-y-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CONFIRMATION MODAL ================= -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="glass-card bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-glass-lg text-center fade-in">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900 mb-2">Update Sent Successfully!</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all">
+          Stay on Patient Portal
+        </button>
+        <button onclick="jumpToAssignedDoctor()" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5">
+          View as Doctor <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // ---------- MASTER DATA ----------
+    const DOCTORS = [
+      { id: 'DOC-101', name: 'Dr. Ananya Sharma', dept: 'General Medicine', hospital: 'AAYU Multispecialty Hospital' },
+      { id: 'DOC-102', name: 'Dr. Rajesh Verma', dept: 'Internal Medicine & Cardiology', hospital: 'AAYU Multispecialty Hospital' },
+      { id: 'DOC-103', name: 'Dr. Priya Nair', dept: 'Mindweavier / Mental Wellness', hospital: 'AAYU Mindweavier Clinic' }
+    ];
+
+    const SAMPLE_ALLERGIES = [
+      { name: 'Penicillin', severity: 'Severe', badge: 'bg-rose-100 text-rose-800 border-rose-300' },
+      { name: 'Peanuts', severity: 'Moderate', badge: 'bg-amber-100 text-amber-800 border-amber-300' },
+      { name: 'Dust / Pollen', severity: 'Mild', badge: 'bg-sky-100 text-sky-800 border-sky-300' }
+    ];
+
+    const SAMPLE_HISTORY = [
+      { label: 'Chronic Conditions', value: 'Hypertension (Stage 1), Mild Asthma' },
+      { label: 'Current Medications', value: 'Amlodipine 5mg (OD), Salbutamol Inhaler (SOS)' },
+      { label: 'Last Visit Summary', value: '12 Nov 2026 — Routine BP check; advised low-sodium diet & stress management.' }
+    ];
+
+    // Regional language translations
+    const TRANSLATIONS = {
+      en: {
+        name: 'English',
+        title: 'Pre-Consultation Health & Mindweavier Check-in',
+        q1: '1. What issues or symptoms have you faced since your last visit?',
+        q1Placeholder: 'Describe any fever, pain, fatigue, breathing issues, or other changes...',
+        chips: ['Mild Fever', 'Headache', 'Fatigue', 'Body Ache', 'Poor Sleep', 'Chest Discomfort'],
+        q2: '2. Current Symptom Severity / Pain Level',
+        q3: '3. Are you taking your prescribed medications regularly?',
+        medOptions: { Yes: 'Yes', Sometimes: 'Sometimes', No: 'No' },
+        q4: '4. How has your stress, mood, or sleep been since your last visit?',
+        moods: { 'Calm': 'Calm', 'Mild Stress': 'Mild Stress', 'Anxious': 'Anxious', 'Overwhelmed': 'Overwhelmed' },
+        moodNotePlaceholder: 'Optional Mindweavier note about your sleep or stress...',
+        submitBtn: 'Submit to Selected Doctor'
+      },
+      hi: {
+        name: 'हिन्दी',
+        title: 'परामर्श-पूर्व स्वास्थ्य और Mindweavier जांच',
+        q1: '1. आपकी पिछली मुलाकात के बाद से आपको क्या समस्याएँ या लक्षण हुए हैं?',
+        q1Placeholder: 'बुखार, दर्द, थकान, सांस लेने में तकलीफ या अन्य बदलाव लिखें...',
+        chips: ['हल्का बुखार', 'सिरदर्द', 'थकान', 'बदन दर्द', 'नींद न आना', 'सीने में बेचैनी'],
+        q2: '2. वर्तमान लक्षणों की गंभीरता / दर्द का स्तर',
+        q3: '3. क्या आप अपनी निर्धारित दवाइयाँ नियमित रूप से ले रहे हैं?',
+        medOptions: { Yes: 'हाँ', Sometimes: 'कभी-कभी', No: 'नहीं' },
+        q4: '4. पिछली मुलाकात के बाद आपका तनाव, मूड या नींद कैसी रही है?',
+        moods: { 'Calm': 'शांत', 'Mild Stress': 'हल्का तनाव', 'Anxious': 'चिंतित', 'Overwhelmed': 'अत्यधिक तनाव' },
+        moodNotePlaceholder: 'अपनी नींद या तनाव के बारे में वैकल्पिक नोट...',
+        submitBtn: 'चुने हुए डॉक्टर को भेजें'
+      },
+      bn: {
+        name: 'বাংলা',
+        title: 'পরামর্শ-পূর্ব স্বাস্থ্য এবং Mindweavier চেক-ইন',
+        q1: '1. আপনার শেষ ভিজিটের পর থেকে আপনি কী কী সমস্যা বা উপসর্গ অনুভব করেছেন?',
+        q1Placeholder: 'জ্বর, ব্যথা, ক্লান্তি, শ্বাসকষ্ট বা অন্য কোনো পরিবর্তন লিখুন...',
+        chips: ['হালকা জ্বর', 'মাথাব্যথা', 'ক্লান্তি', 'গায়ে ব্যথা', 'ঘুমের সমস্যা', 'বুকে অস্বস্তি'],
+        q2: '2. বর্তমান উপসর্গের তীব্রতা / ব্যথার মাত্রা',
+        q3: '3. আপনি কি আপনার নির্ধারিত ওষুধগুলো নিয়মিত খাচ্ছেন?',
+        medOptions: { Yes: 'হ্যাঁ', Sometimes: 'মাঝে মাঝে', No: 'না' },
+        q4: '4. শেষ ভিজিটের পর থেকে আপনার মানসিক চাপ, মেজাজ বা ঘুম কেমন ছিল?',
+        moods: { 'Calm': 'শান্ত', 'Mild Stress': 'হালকা চাপ', 'Anxious': 'উদ্বিগ্ন', 'Overwhelmed': 'অত্যধিক চাপ' },
+        moodNotePlaceholder: 'আপনার ঘুম বা মানসিক চাপ সম্পর্কে ঐচ্ছিক নোট...',
+        submitBtn: 'নির্বাচিত ডাক্তারের কাছে পাঠান'
+      },
+      mr: {
+        name: 'मराठी',
+        title: 'सल्लामसलत-पूर्व आरोग्य आणि Mindweavier तपासणी',
+        q1: '1. तुमच्या मागील भेटीनंतर तुम्हाला कोणत्या समस्या किंवा लक्षणे जाणवली?',
+        q1Placeholder: 'ताप, वेदना, थकवा, श्वासोच्छवासाचा त्रास किंवा इतर बदल लिहा...',
+        chips: ['सौम्य ताप', 'डोकेदुखी', 'थकवा', 'अंगदुखी', 'झोप न लागणे', 'छातीत अस्वस्थता'],
+        q2: '2. सध्याच्या लक्षणांची तीव्रता / वेदनेची पातळी',
+        q3: '3. तुम्ही तुमची नेमून दिलेली औषधे नियमितपणे घेत आहात का?',
+        medOptions: { Yes: 'होय', Sometimes: 'कधीकधी', No: 'नाही' },
+        q4: '4. मागील भेटीनंतर तुमचा ताण, मूड किंवा झोप कशी होती?',
+        moods: { 'Calm': 'शांत', 'Mild Stress': 'सौम्य ताण', 'Anxious': 'चिंताग्रस्त', 'Overwhelmed': 'अती ताण' },
+        moodNotePlaceholder: 'तुमच्या झोपेबद्दल किंवा ताणाबद्दल पर्यायी नोंद...',
+        submitBtn: 'निवडलेल्या डॉक्टरांना पाठवा'
+      },
+      ta: {
+        name: 'தமிழ்',
+        title: 'ஆலோசனைக்கு முந்தைய நலன் மற்றும் Mindweavier சரிபார்ப்பு',
+        q1: '1. உங்கள் கடந்த வருகைக்குப் பிறகு நீங்கள் என்ன பிரச்சனைகள் அல்லது அறிகுறிகளை எதிர்கொண்டீர்கள்?',
+        q1Placeholder: 'காய்ச்சல், வலி, சோர்வு, மூச்சுத் திணறல் அல்லது பிற மாற்றங்களை எழுதுங்கள்...',
+        chips: ['லேசான காய்ச்சல்', 'தலைவலி', 'சோர்வு', 'உடல் வலி', 'தூக்கமின்மை', 'நெஞ்சு அசௌகரியம்'],
+        q2: '2. தற்போதைய அறிகுறி தீவிரம் / வலி நிலை',
+        q3: '3. பரிந்துரைக்கப்பட்ட மருந்துகளை நீங்கள் தவறாமல் எடுத்துக்கொள்கிறீர்களா?',
+        medOptions: { Yes: 'ஆம்', Sometimes: 'சில நேரங்களில்', No: 'இல்லை' },
+        q4: '4. கடந்த வருகைக்குப் பிறகு உங்கள் மன அழுத்தம், மனநிலை அல்லது தூக்கம் எப்படி இருந்தது?',
+        moods: { 'Calm': 'அமைதி', 'Mild Stress': 'லேசான அழுத்தம்', 'Anxious': 'பதற்றம்', 'Overwhelmed': 'அதிக அழுத்தம்' },
+        moodNotePlaceholder: 'உங்கள் தூக்கம் அல்லது மன அழுத்தம் பற்றிய விருப்பக் குறிப்பு...',
+        submitBtn: 'தேர்ந்தெடுக்கப்பட்ட மருத்துவருக்கு அனுப்பவும்'
+      }
+    };
+
+    const MOOD_EMOJIS = {
+      'Calm': '😌',
+      'Mild Stress': '😐',
+      'Anxious': '😟',
+      'Overwhelmed': '😫'
+    };
+
+    const MOOD_STYLES = {
+      'Calm': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      'Mild Stress': 'bg-amber-100 text-amber-800 border-amber-200',
+      'Anxious': 'bg-orange-100 text-orange-800 border-orange-200',
+      'Overwhelmed': 'bg-rose-100 text-rose-800 border-rose-200'
+    };
+
+    const STORAGE_KEY = 'aayu360_mindweavier_submissions_v1';
+
+    // ---------- APP STATE ----------
+    let currentPatient = null;
+    let currentDoctor = null;
+    let selectedDoctorId = 'DOC-101';
+    let currentLang = 'en';
+    let selectedMed = 'Yes';
+    let selectedMood = 'Calm';
+    let lastSubmittedDoctorId = 'DOC-101';
+
+    // ---------- INITIALIZATION ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      seedInitialData();
+      renderLoginDoctorChips();
+      lucide.createIcons();
+    });
+
+    function getSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubmissions(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function seedInitialData() {
+      const existing = getSubmissions();
+      if (existing.length === 0) {
+        const sample = [
+          {
+            id: 'SUB-1001',
+            patientName: 'Ananya Verma',
+            abhaId: '91-3342-8819-4502',
+            maskedAadhaar: 'XXXX-XXXX-4821',
+            doctorId: 'DOC-101',
+            doctorName: 'Dr. Ananya Sharma',
+            language: 'हिन्दी (Hindi)',
+            issues: 'पिछले 3 दिनों से हल्का बुखार और सिरदर्द हो रहा है, रात को नींद भी ठीक से नहीं आ रही है।',
+            severity: 6,
+            medAdherence: 'Yes',
+            mood: 'Mild Stress',
+            moodNote: 'Work deadline pressure affecting sleep slightly.',
+            allergies: SAMPLE_ALLERGIES,
+            history: SAMPLE_HISTORY,
+            timestamp: new Date(Date.now() - 1000 * 60 * 45).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+            reviewed: false,
+            doctorNote: ''
+          }
+        ];
+        saveSubmissions(sample);
+      }
+    }
+
+    // ---------- HELPERS ----------
+    function maskAadhaar(num) {
+      const digits = (num || '').replace(/\D/g, '');
+      const last4 = digits.slice(-4) || '0000';
+      return `XXXX-XXXX-${last4}`;
+    }
+
+    function getInitials(name) {
+      return (name || 'PT')
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('');
+    }
+
+    function showView(viewName) {
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('view-patient').classList.add('hidden');
+      document.getElementById('view-doctor').classList.add('hidden');
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      const logoutBtn = document.getElementById('header-logout-btn');
+      const navP = document.getElementById('nav-patient-btn');
+      const navD = document.getElementById('nav-doctor-btn');
+
+      if (viewName === 'login') {
+        logoutBtn.classList.add('hidden');
+        logoutBtn.classList.remove('flex');
+      } else {
+        logoutBtn.classList.remove('hidden');
+        logoutBtn.classList.add('flex');
+      }
+
+      navP.className = viewName === 'patient'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-teal-600 text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-teal-700';
+
+      navD.className = viewName === 'doctor'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-indigo-700';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function goHome() {
+      showView('login');
+    }
+
+    function logout() {
+      showView('login');
+    }
+
+    function quickSwitch(role) {
+      if (role === 'patient') {
+        if (!currentPatient) {
+          demoFillPatient();
+          currentPatient = {
+            name: document.getElementById('p-name').value,
+            abhaId: document.getElementById('p-abha').value,
+            maskedAadhaar: maskAadhaar(document.getElementById('p-aadhaar').value)
+          };
+        }
+        openPatientDashboard();
+      } else {
+        if (!currentDoctor) {
+          currentDoctor = DOCTORS[0];
+        }
+        openDoctorDashboard();
+      }
+    }
+
+    // ---------- LOGIN LOGIC ----------
+    function renderLoginDoctorChips() {
+      const container = document.getElementById('doctor-demo-chips');
+      container.innerHTML = DOCTORS.map(doc => `
+        <button type="button" onclick="selectDoctorChip('${doc.id}')"
+          class="w-full text-left px-3.5 py-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200/80 transition-all flex items-center justify-between gap-2 group">
+          <div>
+            <span class="text-xs font-extrabold text-indigo-700 tracking-wider">${doc.id}</span>
+            <span class="text-xs font-semibold text-slate-700 ml-2">${doc.name}</span>
+          </div>
+          <span class="text-[10px] font-semibold text-indigo-600 bg-white px-2 py-0.5 rounded-full border border-indigo-100 shrink-0">${doc.dept}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectDoctorChip(docId) {
+      document.getElementById('d-id').value = docId;
+      document.getElementById('doctor-login-error').classList.add('hidden');
+    }
+
+    function demoFillPatient() {
+      document.getElementById('p-name').value = 'Rohan Mehta';
+      document.getElementById('p-aadhaar').value = '4829-1920-4821';
+      document.getElementById('p-abha').value = '91-4821-7734-1092';
+    }
+
+    function toggleAadhaarVisibility() {
+      const input = document.getElementById('p-aadhaar');
+      const icon = document.getElementById('aadhaar-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        icon.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    function handlePatientLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('p-name').value.trim();
+      const aadhaar = document.getElementById('p-aadhaar').value.trim();
+      const abha = document.getElementById('p-abha').value.trim();
+      currentPatient = {
+        name,
+        abhaId: abha,
+        maskedAadhaar: maskAadhaar(aadhaar)
+      };
+      openPatientDashboard();
+    }
+
+    function handleDoctorLogin(e) {
+      e.preventDefault();
+      const rawId = document.getElementById('d-id').value.trim().toUpperCase();
+      const doc = DOCTORS.find(d => d.id === rawId);
+      const errEl = document.getElementById('doctor-login-error');
+      if (!doc) {
+        errEl.textContent = `Hospital Doctor ID "${rawId}" not found. Please use DOC-101, DOC-102, or DOC-103.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      currentDoctor = doc;
+      openDoctorDashboard();
+    }
+
+    // ---------- PATIENT DASHBOARD ----------
+    function openPatientDashboard() {
+      document.getElementById('pb-name').textContent = currentPatient.name;
+      document.getElementById('pb-initials').textContent = getInitials(currentPatient.name);
+      document.getElementById('pb-abha').textContent = currentPatient.abhaId;
+      document.getElementById('pb-aadhaar').textContent = currentPatient.maskedAadhaar;
+
+      renderPatientDoctorSelector();
+      renderAllergiesAndHistory();
+      setLanguage(currentLang);
+      renderPatientSubmissions();
+      showView('patient');
+    }
+
+    function renderPatientDoctorSelector() {
+      const grid = document.getElementById('doctor-selector-grid');
+      grid.innerHTML = DOCTORS.map(doc => {
+        const active = doc.id === selectedDoctorId;
+        return `
+          <button type="button" onclick="chooseAssignedDoctor('${doc.id}')"
+            class="text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3 ${
+              active
+                ? 'border-teal-500 bg-teal-50/80 shadow-md shadow-teal-500/10'
+                : 'border-slate-200 bg-white hover:border-teal-300'
+            }">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              active ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'
+            }">
+              <i data-lucide="stethoscope" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold tracking-wider ${active ? 'text-teal-700' : 'text-slate-500'}">${doc.id}</span>
+                ${active ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i>' : ''}
+              </div>
+              <p class="text-sm font-bold text-slate-900 truncate">${doc.name}</p>
+              <p class="text-[11px] font-medium text-slate-500 truncate">${doc.dept}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeDoc = DOCTORS.find(d => d.id === selectedDoctorId);
+      document.getElementById('selected-doctor-badge').textContent = `Selected: ${activeDoc.id}`;
+      document.getElementById('submit-doctor-preview').textContent = `${activeDoc.name} (${activeDoc.id})`;
+      lucide.createIcons();
+    }
+
+    function chooseAssignedDoctor(docId) {
+      selectedDoctorId = docId;
+      renderPatientDoctorSelector();
+    }
+
+    function renderAllergiesAndHistory() {
+      document.getElementById('patient-allergies-list').innerHTML = SAMPLE_ALLERGIES.map(a => `
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold ${a.badge}">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+          ${a.name} — <span class="opacity-80">${a.severity}</span>
+        </span>
+      `).join('');
+
+      document.getElementById('patient-history-list').innerHTML = SAMPLE_HISTORY.map(h => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${h.label}</p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">${h.value}</p>
+        </div>
+      `).join('');
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = TRANSLATIONS[lang];
+
+      // Update language toggle active styles
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.className = active
+          ? 'lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-teal-600 text-white shadow-sm'
+          : 'lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-white';
+      });
+
+      document.getElementById('q-title').textContent = t.title;
+      document.getElementById('lbl-q1').textContent = t.q1;
+      document.getElementById('in-issues').placeholder = t.q1Placeholder;
+      document.getElementById('lbl-q2').textContent = t.q2;
+      document.getElementById('lbl-q3').textContent = t.q3;
+      document.getElementById('lbl-q4').textContent = t.q4;
+      document.getElementById('in-mood-note').placeholder = t.moodNotePlaceholder;
+      document.getElementById('lbl-submit-btn').textContent = t.submitBtn;
+
+      // Render quick symptom chips
+      document.getElementById('quick-symptom-chips').innerHTML = t.chips.map(chip => `
+        <button type="button" onclick="appendSymptom('${chip}')"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 transition-all">
+          + ${chip}
+        </button>
+      `).join('');
+
+      // Update medication buttons
+      selectMed(selectedMed);
+      // Update mood buttons
+      selectMood(selectedMood);
+    }
+
+    function appendSymptom(text) {
+      const el = document.getElementById('in-issues');
+      if (el.value.trim()) {
+        el.value = `${el.value.trim()}, ${text}`;
+      } else {
+        el.value = text;
+      }
+      el.focus();
+    }
+
+    function updateSeverityBadge(val) {
+      const badge = document.getElementById('severity-badge');
+      badge.textContent = `${val} / 10`;
+      const n = Number(val);
+      if (n <= 3) {
+        badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold';
+      } else if (n <= 6) {
+        badge.className = 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold';
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold';
+      }
+    }
+
+    function selectMed(val) {
+      selectedMed = val;
+      const t = TRANSLATIONS[currentLang];
+      document.querySelectorAll('.med-btn').forEach(btn => {
+        const key = btn.dataset.val;
+        btn.textContent = t.medOptions[key];
+        const active = key === val;
+        btn.className = active
+          ? 'med-btn py-2.5 px-2 rounded-xl border-2 border-teal-500 bg-teal-50 text-teal-800 text-xs font-extrabold transition-all'
+          : 'med-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-semibold hover:border-teal-300 transition-all';
+      });
+    }
+
+    function selectMood(mood) {
+      selectedMood = mood;
+      const t = TRANSLATIONS[currentLang];
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        const key = btn.dataset.mood;
+        btn.innerHTML = `<span class="text-xl">${MOOD_EMOJIS[key]}</span><span>${t.moods[key]}</span>`;
+        const active = key === mood;
+        btn.className = active
+          ? 'mood-btn p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50 text-indigo-800 text-xs font-extrabold flex flex-col items-center gap-1 shadow-sm transition-all'
+          : 'mood-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-semibold flex flex-col items-center gap-1 hover:border-indigo-300 transition-all';
+      });
+    }
+
+    function handleIntakeSubmit(e) {
+      e.preventDefault();
+      const doc = DOCTORS.find(d => d.id === selectedDoctorId);
+      const t = TRANSLATIONS[currentLang];
+      const newEntry = {
+        id: 'SUB-' + Math.floor(1000 + Math.random() * 9000),
+        patientName: currentPatient.name,
+        abhaId: currentPatient.abhaId,
+        maskedAadhaar: currentPatient.maskedAadhaar,
+        doctorId: doc.id,
+        doctorName: doc.name,
+        language: `${t.name} (${currentLang.toUpperCase()})`,
+        issues: document.getElementById('in-issues').value.trim(),
+        severity: Number(document.getElementById('in-severity').value),
+        medAdherence: selectedMed,
+        mood: selectedMood,
+        moodNote: document.getElementById('in-mood-note').value.trim(),
+        allergies: SAMPLE_ALLERGIES,
+        history: SAMPLE_HISTORY,
+        timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        reviewed: false,
+        doctorNote: ''
+      };
+
+      const all = getSubmissions();
+      all.unshift(newEntry);
+      saveSubmissions(all);
+
+      lastSubmittedDoctorId = doc.id;
+      document.getElementById('in-issues').value = '';
+      document.getElementById('in-mood-note').value = '';
+      document.getElementById('in-severity').value = 5;
+      updateSeverityBadge(5);
+
+      renderPatientSubmissions();
+
+      document.getElementById('confirm-modal-text').innerHTML =
+        `Your health summary & Mindweavier check-in have been securely sent to <strong class="text-slate-900">${doc.name} (${doc.id})</strong>.`;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function jumpToAssignedDoctor() {
+      closeConfirmModal();
+      currentDoctor = DOCTORS.find(d => d.id === lastSubmittedDoctorId) || DOCTORS[0];
+      openDoctorDashboard();
+    }
+
+    function renderPatientSubmissions() {
+      const container = document.getElementById('patient-submissions-list');
+      const all = getSubmissions();
+      if (all.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500">No updates submitted yet.</p>`;
+        return;
+      }
+      container.innerHTML = all.slice(0, 5).map(sub => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">${sub.doctorName} (${sub.doctorId})</span>
+              <span class="text-[11px] text-slate-500">${sub.timestamp}</span>
+              ${sub.reviewed
+                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">✓ Reviewed by Doctor</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">Pending Review</span>'}
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-slate-700 line-clamp-1">${sub.issues}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl border text-xs font-bold shrink-0 self-start sm:self-center ${MOOD_STYLES[sub.mood]}">
+            ${MOOD_EMOJIS[sub.mood]} ${sub.mood}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // ---------- DOCTOR DASHBOARD ----------
+    function openDoctorDashboard() {
+      document.getElementById('db-id-badge').textContent = currentDoctor.id;
+      document.getElementById('db-name').textContent = currentDoctor.name;
+      document.getElementById('db-dept').textContent = currentDoctor.dept;
+
+      // Render quick doctor switcher strip
+      document.getElementById('doc-quick-switch-strip').innerHTML = DOCTORS.map(d => `
+        <button type="button" onclick="switchActiveDoctor('${d.id}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+            d.id === currentDoctor.id
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300'
+          }">
+          ${d.id}
+        </button>
+      `).join('');
+
+      // STRICT FILTER: Only entries assigned to this doctorId
+      const assigned = getSubmissions().filter(s => s.doctorId === currentDoctor.id);
+      const reviewedCount = assigned.filter(s => s.reviewed).length;
+
+      document.getElementById('db-count').textContent = assigned.length;
+      document.getElementById('db-reviewed-count').textContent = reviewedCount;
+
+      const container = document.getElementById('doctor-patients-container');
+
+      if (assigned.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-3xl p-10 text-center shadow-glass">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="inbox" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">No patients assigned to ${currentDoctor.id} yet</h4>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
+              Submit a pre-consultation form from the Patient Portal and select <strong>${currentDoctor.name} (${currentDoctor.id})</strong> to see it appear here instantly.
+            </p>
+            <button onclick="quickSwitch('patient')"
+              class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-all inline-flex items-center gap-2">
+              <i data-lucide="user-round" class="w-4 h-4"></i> Go to Patient Portal
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = assigned.map(sub => `
+          <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-glass border-l-4 ${sub.reviewed ? 'border-l-emerald-500' : 'border-l-indigo-600'}">
+            <!-- Top Row -->
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-4 mb-4 border-b border-slate-100">
+              <div class="flex items-start gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-base shrink-0">
+                  ${getInitials(sub.patientName)}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="text-lg font-extrabold text-slate-900">${sub.patientName}</h4>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${sub.reviewed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                      ${sub.reviewed ? '✓ Ready for Consultation' : 'New Pre-Visit Update'}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1">
+                    <span>ABHA: <strong class="text-slate-700">${sub.abhaId}</strong></span>
+                    <span>Aadhaar: <strong class="text-slate-700">${sub.maskedAadhaar}</strong></span>
+                    <span>Language: <strong class="text-slate-700">${sub.language}</strong></span>
+                    <span>${sub.timestamp}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span class="px-3 py-1.5 rounded-xl border text-xs font-extrabold ${MOOD_STYLES[sub.mood]}">
+                  ${MOOD_EMOJIS[sub.mood]} Mindweavier: ${sub.mood}
+                </span>
+                <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${
+                  sub.severity >= 7 ? 'bg-rose-100 text-rose-800' : sub.severity >= 4 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                }">
+                  Severity: ${sub.severity}/10
+                </span>
+              </div>
+            </div>
+
+            <!-- Allergy Alert Badges -->
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 flex items-center gap-1 mr-1">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Allergy Alert:
+              </span>
+              ${(sub.allergies || []).map(a => `
+                <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${a.badge}">${a.name} (${a.severity})</span>
+              `).join('')}
+            </div>
+
+            <!-- Clinical Details Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+              <div class="lg:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Issues Faced Since Last Visit</p>
+                <p class="text-sm font-medium text-slate-900 leading-relaxed">${sub.issues}</p>
+                <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                  <span class="text-slate-600">Medication Adherence: <strong class="${sub.medAdherence === 'Yes' ? 'text-emerald-700' : sub.medAdherence === 'Sometimes' ? 'text-amber-700' : 'text-rose-700'}">${sub.medAdherence}</strong></span>
+                  ${sub.moodNote ? `<span class="text-indigo-700"><strong>Mindweavier Note:</strong> ${sub.moodNote}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-sky-50/60 border border-sky-100">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1.5">Medical History Snapshot</p>
+                <ul class="space-y-1.5 text-xs text-slate-700">
+                  ${(sub.history || []).map(h => `<li><strong>${h.label}:</strong> ${h.value}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Doctor Action Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-3 border-t border-slate-100">
+              <input id="note-${sub.id}" type="text" value="${sub.doctorNote || ''}" placeholder="Add quick clinical note for this patient..."
+                class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200 focus:border-indigo-500 outline-none text-xs font-medium" />
+              <button onclick="saveDoctorNote('${sub.id}')"
+                class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all shrink-0">
+                Save Note
+              </button>
+              <button onclick="toggleReviewed('${sub.id}')"
+                class="px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                  sub.reviewed
+                    ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                    : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm'
+                }">
+                ${sub.reviewed ? '✓ Reviewed' : 'Mark Ready for Consultation'}
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      showView('doctor');
+    }
+
+    function switchActiveDoctor(docId) {
+      currentDoctor = DOCTORS.find(d => d.id === docId);
+      openDoctorDashboard();
+    }
+
+    function toggleReviewed(subId) {
+      const all = getSubmissions();
+      const idx = all.findIndex(s => s.id === subId);
+      if (idx !== -1) {
+        all[idx].reviewed = !all[idx].reviewed;
+        saveSubmissions(all);
+        openDoctorDashboard();
+      }
+    }
+
+    function saveDoctorNote(subId) {
+      const noteVal = document.getElementById(`note-${subId}`).value.trim();
+      const all = getSubmissions();
+      const idx = all.findIndex(s => s.id === subId);
+      if (idx !== -1) {
+        all[idx].doctorNote = noteVal;
+        saveSubmissions(all);
+        openDoctorDashboard();
+      }
+    }
+  </script>
+</body>
+</html>
